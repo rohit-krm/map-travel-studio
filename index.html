@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MapStudio Pro — 3D Travel & Route Video Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <style>
+    .launcher-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 18px 28px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 85% 88%, rgba(34, 197, 94, 0.1) 0%, transparent 45%),
+        var(--bg-main);
+    }
+
+    .launcher-container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .launcher-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #03111a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(0, 229, 255, 0.25);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-block {
+      text-align: center;
+      max-width: 680px;
+      margin: 8px auto 26px;
+    }
+
+    .hero-block h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+
+    .hero-block p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .preset-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .studios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .studios-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .studio-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    .studio-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 255, 0.48);
+      box-shadow: 0 24px 55px rgba(0, 229, 255, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-emoji-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+    }
+
+    .studio-card.train-theme .card-emoji-badge {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .studio-card.flight-theme .card-emoji-badge {
+      background: rgba(168, 85, 247, 0.12);
+      border-color: rgba(168, 85, 247, 0.32);
+    }
+
+    .card-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      letter-spacing: 0.04em;
+    }
+
+    .card-body h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .feature-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+    }
+
+    .card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(2, 132, 199, 0.18));
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .studio-card.train-theme .card-cta {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(21, 128, 61, 0.18));
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #4ade80;
+    }
+
+    .studio-card.flight-theme .card-cta {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(99, 102, 241, 0.18));
+      border-color: rgba(168, 85, 247, 0.35);
+      color: #d8b4fe;
+    }
+
+    .specs-bar {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .specs-bar strong {
+      color: var(--text-main);
+    }
+
+    .launcher-footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="launcher-shell">
+    <div class="launcher-container">
+      <nav class="launcher-nav">
+        <div class="brand-lockup">
+          <div class="brand-icon">M</div>
+          <div>
+            <div class="brand-title">MapStudio Pro Suite</div>
+            <div class="brand-sub">Deterministic 1080p 60FPS WebGL Route Engine</div>
+          </div>
+        </div>
+        <span class="badge-pill" style="margin:0;">100% Client-Side MP4</span>
+      </nav>
+
+      <header class="hero-block">
+        <span class="badge-pill">YouTube Shorts • Reels • Landscape 1080p</span>
+        <h1>3D सफ़र और रूट वीडियो बनाएं — बिना किसी वॉटरमार्क या पेड API के</h1>
+        <p>
+          Google Maps लिंक या सैटलाइट पिन से सटीक गाँव/शहर चुनें, हाथ से मिसिंग बाईपास जोड़ें,
+          ऑटो Day-to-Night लाइटिंग सेट करें और सीधे 60fps Full HD MP4 डाउनलोड करें।
+        </p>
+      </header>
+
+      <!-- Quick Output Aspect Ratio Preset -->
+      <div class="preset-strip">
+        <span class="preset-label">Default Video Ratio:</span>
+        <div class="segmented-group compact-seg" id="launcher-ratio-selector">
+          <button type="button" data-ratio="9:16" class="seg-btn active">📱 9:16 Shorts / Reels</button>
+          <button type="button" data-ratio="16:9" class="seg-btn">🖥️ 16:9 YouTube HD</button>
+          <button type="button" data-ratio="1:1" class="seg-btn">⬜ 1:1 Square</button>
+        </div>
+      </div>
+
+      <!-- 3 Dedicated Studios -->
+      <main class="studios-grid">
+        <!-- 1. Road & Vehicle Studio -->
+        <a href="./road-studio.html?ratio=9:16" data-base-href="./road-studio.html" class="studio-card road-theme studio-link">
+          <div>
+            <div class="card-top">
+              <div class="card-emoji-badge">🚙</div>
+              <span class="card-tag">CAR • SUV • BUS • BIKE</span>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2>Road Journey Studio</h2>
+              <p>
+                हाईवे, गाँव की सड़कों और बाईपास के लिए समर्पित स्टूडियो। टार्मैक रोड, स्ट्रीटलाइट्स, हेडलाइट बीम और कॉर्नर ब्रेकिंग फ़िज़िक्स के साथ।
+              </p>
+              <div class="feature-pills">
+                <span class="feature-pill">✏️ Freehand Bypass</span>
+                <span class="feature-pill">📍 Road Stops</span>
+                <span class="feature-pill">🌗 Auto Day-Night</span>
+                <span class="feature-pill">🧭 North-Up 3D</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Open Road Studio</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 2. Train & Railway Studio -->
+        <a href="./train-studio.html?ratio=9:16" data-base-href="./train-studio.html" class="studio-card train-theme studio-link">
+          <div>
+            <div class="card-top">
+              <div class="card-emoji-badge">🚆</div>
+              <span class="card-tag">RAILWAY TRACK ENGINE</span>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2>Train & Rail Studio</h2>
+              <p>
+                रेलवे स्लीपर्स, स्टील ट्रैक, और हिंदी स्टेशन बोर्ड मार्कर्स के साथ ट्रेन यात्रा का सिनेमैटिक 3D वीडियो बनाएं।
+              </p>
+              <div class="feature-pills">
+                <span class="feature-pill">🛤️ Dual Steel Rails</span>
+                <span class="feature-pill">🚉 Station Halts</span>
+                <span class="feature-pill">✨ AI Hindi Stations</span>
+                <span class="feature-pill">🕒 Live Journey Clock</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Open Train Studio</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- 3. Flight & 3D Globe Studio -->
+        <a href="./flight-studio.html?ratio=9:16" data-base-href="./flight-studio.html" class="studio-card flight-theme studio-link">
+          <div>
+            <div class="card-top">
+              <div class="card-emoji-badge">✈️</div>
+              <span class="card-tag">3D GLOBE AVIATION</span>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2>Flight Arc Studio</h2>
+              <p>
+                3D ग्लोब पर ग्रेट-सर्कल फ्लाइट आर्क, ऊंचाई के साथ बदलता विमान का आकार, ग्राउंड शैडो और एयरपोर्ट बैज।
+              </p>
+              <div class="feature-pills">
+                <span class="feature-pill">🌍 Earth Zoom-In/Out</span>
+                <span class="feature-pill">🛫 Great-Circle Arc</span>
+                <span class="feature-pill">🌑 Dynamic Shadow</span>
+                <span class="feature-pill">🖼️ Photo Pin</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Open Flight Studio</span>
+            <span>→</span>
+          </div>
+        </a>
+      </main>
+
+      <!-- Technical Capability Strip -->
+      <section class="specs-bar">
+        <div>🎬 Output: <strong>1088×1920 / 1920×1088 @ 60fps</strong></div>
+        <div>⚡ Codec: <strong>H.264 MP4 (20 Mbps WebCodecs)</strong></div>
+        <div>🛰️ Imagery: <strong>Google Hybrid + Esri World</strong></div>
+        <div>🧭 Camera: <strong>Locked North-Up + 3D World Tilt</strong></div>
+      </section>
+    </div>
+
+    <footer class="launcher-footer">
+      MapStudio Pro Suite • Zero Paid APIs • Built for Smooth High-Bitrate Travel Storytelling
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let selectedRatio = '9:16';
+      const links = document.querySelectorAll('.studio-link');
+      const buttons = document.querySelectorAll('#launcher-ratio-selector .seg-btn');
+
+      function updateLinks() {
+        links.forEach((link) => {
+          const base = link.getAttribute('data-base-href');
+          link.setAttribute('href', `${base}?ratio=${encodeURIComponent(selectedRatio)}`);
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedRatio = btn.dataset.ratio || '9:16';
+          updateLinks();
+        });
+      });
+
+      updateLinks();
+    })();
+  </script>
+</body>
+</html>
